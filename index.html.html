@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilla Secondary School Online Exam System - MOEEP Unified Master Portal</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #cbd5e0;
+            --accent-color: #319795;
+            --danger-color: #e53e3e;
+            --warning-color: #dd6b20;
+            --success-color: #38a169;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .moe-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .moe-header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: var(--primary-color);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="datetime-local"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #fff;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(43, 108, 176, 0.1);
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover { background-color: var(--primary-color); }
+        .btn-secondary { background-color: #718096; }
+        .btn-secondary:hover { background-color: #4a5568; }
+        .btn-danger { background-color: var(--danger-color); }
+        .btn-danger:hover { background-color: #9b2c2c; }
+        .btn-success { background-color: var(--success-color); }
+        .btn-success:hover { background-color: #22543d; }
+        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); width: auto; padding: 6px 12px; margin: 0; font-size: 13px; }
+        .btn-outline:hover { background: #edf2f7; }
+
+        .btn-flag {
+            background-color: var(--warning-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .btn-flag.flagged { background-color: var(--danger-color); }
+
+        .error-msg {
+            color: var(--danger-color);
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            font-weight: 600;
+        }
+
+        /* Screen Visibility Control */
+        #login-screen, #password-setup-screen, #student-setup-screen, #exam-screen, #result-screen, #admin-dashboard, #teacher-dashboard, #system-halted-screen {
+            display: none;
+        }
+
+        .exam-layout {
+            display: flex;
+            gap: 20px;
+        }
+
+        .exam-main { flex: 3; }
+        .exam-sidebar {
+            flex: 1;
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            height: fit-content;
+        }
+
+        .exam-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .timer-box {
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            color: #c05621;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .student-info-box {
+            font-size: 12px;
+            color: #4a5568;
+            line-height: 1.4;
+            background: #f7fafc;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .palette-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn.current { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.2); }
+        .palette-btn.answered { background-color: #c6f6d5; border-color: #38a169; color: #22543d; }
+        .palette-btn.flagged { background-color: #fed7d7; border-color: var(--danger-color); color: #9b2c2c; }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            margin-top: 5px;
+            gap: 6px;
+        }
+
+        .legend-color { width: 10px; height: 10px; border-radius: 2px; }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .options-list { list-style: none; padding: 0; margin: 0; }
+        .options-list li { margin-bottom: 8px; }
+        .options-list label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            background-color: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .options-list label:hover { background-color: #edf2f7; }
+        .options-list input[type="radio"] { margin-right: 10px; accent-color: var(--secondary-color); }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .score-display {
+            font-size: 40px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 15px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--primary-color);
+        }
+
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        .empty-cell { color: #a0aec0; font-style: italic; }
+
+        .admin-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background-color: #edf2f7;
+            border: none;
+            padding: 8px 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .status-online { background-color: #c6f6d5; color: #22543d; }
+        .status-offline { background-color: #edf2f7; color: #718096; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SYSTEM HALTED SCREEN (Admin Emergency Override) -->
+    <div id="system-halted-screen" class="card text-center" style="border-top: 4px solid var(--danger-color);">
+        <div class="moe-header" style="border-bottom: 2px solid var(--danger-color);">
+            <h1 style="color: var(--danger-color);">SYSTEM EMERGENCY HALT</h1>
+            <h2>FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA - MOEEP</h2>
+            <p class="subtitle" style="margin-top: 5px;">Dilla Secondary School Online Exam System[cite: 2] — Prepared by Mr. Teferi Bekele[cite: 2]</p>
+        </div>
+        <div style="padding: 30px 0;">
+            <div style="font-size: 60px; margin-bottom: 15px;">🛑</div>
+            <h3 style="color: var(--danger-color); font-size: 22px;">All System Activities Have Been Suspended by Administrator</h3>
+            <p style="color: #4a5568; max-width: 600px; margin: 15px auto; font-size: 15px;">
+                An emergency protocol or system override has been activated. Candidate examinations, authentication gateways, and portal functions are currently locked down for security and integrity maintenance.
+            </p>
+            <div id="halt-reason-box" style="background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 12px; border-radius: 4px; max-width: 500px; margin: 20px auto; font-weight: 600; font-size: 14px;">
+                Reason: System-wide emergency stop engaged by master administrator.
+            </div>
+            <button class="btn" type="button" style="max-width: 250px; background-color: var(--primary-color);" onclick="checkSystemStatus()">Check System Status / Retry</button>
+        </div>
+    </div>
+
+    <!-- 1. INITIAL SECURE LOGIN SCREEN -->
+    <div id="login-screen" class="card text-center" style="display: block;">
+        <div class="moe-header">
+            <h1>MINISTRY OF EDUCATION</h1>
+            <h2>FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</h2>
+            <p class="subtitle">ONLINE STANDARDIZED ASSESSMENT & MASTER CONTROL PORTAL (MOEEP)</p>
+            <div style="margin-top: 8px; font-weight: 700; color: var(--secondary-color); font-size: 15px;">Dilla Secondary School Online Exam System[cite: 2]</div>
+            <div style="font-size: 13px; font-style: italic; color: #4a5568; margin-top: 2px;">Prepared by Mr. Teferi Bekele[cite: 2]</div>
+        </div>
+        
+        <div style="max-width: 400px; margin: 0 auto;">
+            <div class="form-group">
+                <label for="login-username">System Username</label>
+                <input type="text" id="login-username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Initial / Current Password</label>
+                <input type="password" id="login-password" placeholder="Enter password">
+            </div>
+            <button class="btn" type="button" onclick="authenticateUser()">Login to Portal</button>
+            <div id="main-login-error" class="error-msg"></div>
+            
+            <div style="margin-top: 20px; font-size: 12px; color: #718096; background: #f7fafc; padding: 10px; border-radius: 4px;">
+                <strong>Initial Credentials:</strong><br>
+                Student: <code>Dilla secondary</code> / <code>Dilla@2026</code><br>
+                Teacher: <code>teacher</code> / <code>teacher@2026</code><br>
+                Administrator: <code>admin</code> / <code>admin@2026</code><br>
+                <em>Note: Mandatory new password creation required on first login.</em>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.5 MANDATORY NEW PASSWORD SETUP SCREEN -->
+    <div id="password-setup-screen" class="card text-center">
+        <div class="moe-header">
+            <h1>SECURITY ENFORCEMENT</h1>
+            <h2>FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA - MOEEP</h2>
+            <p class="subtitle">MANDATORY PASSWORD UPDATE TO PARTICIPATE IN THE SYSTEM</p>
+            <div style="font-size: 13px; font-weight: 600; color: #4a5568;">Dilla Secondary School Online Exam System[cite: 2] (Prepared by Mr. Teferi Bekele[cite: 2])</div>
+        </div>
+        
+        <div style="max-width: 400px; margin: 0 auto;">
+            <p style="font-size: 13px; color: #4a5568; margin-bottom: 20px;">
+                Security policy requires every user to establish a brand-new, secure personal password before gaining full participation access to portals and exam systems.
+            </p>
+            <div class="form-group">
+                <label for="new-pass-input">Enter New Secure Password</label>
+                <input type="password" id="new-pass-input" placeholder="Type new password">
+            </div>
+            <div class="form-group">
+                <label for="confirm-pass-input">Confirm New Password</label>
+                <input type="password" id="confirm-pass-input" placeholder="Retype new password">
+            </div>
+            <button class="btn btn-success" type="button" onclick="saveNewPassword()">Set Password & Proceed</button>
+            <div id="password-setup-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- 2. STUDENT SETUP SCREEN -->
+    <div id="student-setup-screen" class="card text-center">
+        <div class="moe-header">
+            <h1>MINISTRY OF EDUCATION</h1>
+            <h2>FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</h2>
+            <p class="subtitle">CANDIDATE PROFILE CONFIGURATION (GRADE & STREAM RESTRICTED)</p>
+            <div style="margin-top: 5px; font-weight: 700; color: var(--primary-color);">Dilla Secondary School Online Exam System[cite: 2]</div>
+            <div style="font-size: 12px; font-style: italic; color: #4a5568;">Prepared by Mr. Teferi Bekele[cite: 2]</div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="student-name">Full Name (As per School Record)</label>
+                <input type="text" id="student-name" value="Temesgen Adugna">
+            </div>
+            <div class="form-group">
+                <label for="student-gender">Gender</label>
+                <select id="student-gender">
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="student-grade">Grade Level</label>
+                <select id="student-grade" onchange="updateStreamOptions()">
+                    <option value="11" selected>Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-section">Section</label>
+                <select id="student-section"></select>
+            </div>
+            <div class="form-group">
+                <label for="student-roll">Roll ID (001-......)</label>
+                <input type="text" id="student-roll" value="001-2026-001">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="student-stream">Stream</label>
+                <select id="student-stream" onchange="updateSubjects()">
+                    <option value="Natural" selected>Natural Sciences</option>
+                    <option value="Social">Social Sciences</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-region">Region</label>
+                <input type="text" id="student-region" value="SNNPR">
+            </div>
+            <div class="form-group">
+                <label for="student-zone">Zone</label>
+                <input type="text" id="student-zone" value="Gedeo">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="student-school">Institution / School Name</label>
+                <input type="text" id="student-school" value="Dilla Secondary School">
+            </div>
+            <div class="form-group">
+                <label for="subject-selector">Examination Subject (Strictly Filtered by Stream)</label>
+                <select id="subject-selector" onchange="checkExamSchedulePreCheck()"></select>
+            </div>
+        </div>
+
+        <div id="exam-schedule-notice" style="background: #fffaf0; border: 1px solid #feebc8; padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 13px; color: #c05621; display: none;">
+            <strong>Scheduled Examination Timing:</strong> <span id="notice-timing-text"></span>
+        </div>
+
+        <button class="btn" id="start-exam-btn" type="button" onclick="startExam()">Proceed to Examination</button>
+        <div id="setup-error" class="error-msg"></div>
+    </div>
+
+    <!-- 3. EXAM SCREEN -->
+    <div id="exam-screen" class="card">
+        <div class="exam-header-meta">
+            <div>
+                <h2 id="active-subject-title">Examination Portal</h2>
+                <div style="font-size: 11px; color: #718096; font-style: italic;">Dilla Secondary School Online Exam System[cite: 2] | Prepared by Mr. Teferi Bekele[cite: 2]</div>
+            </div>
+            <div class="timer-box" id="timer">30:00</div>
+        </div>
+
+        <div class="student-info-box">
+            <strong>Candidate:</strong> <span id="display-student-name"></span> | 
+            <strong>Gender:</strong> <span id="display-student-gender"></span> | 
+            <strong>Grade/Sec:</strong> Grade <span id="display-student-grade"></span>-<span id="display-student-section"></span> | 
+            <strong>Roll ID:</strong> <span id="display-student-roll"></span><br>
+            <strong>Stream:</strong> <span id="display-student-stream"></span> Sciences | 
+            <strong>Region/Zone:</strong> <span id="display-student-region"></span> / <span id="display-student-zone"></span> | 
+            <strong>School:</strong> <span id="display-student-school"></span> | 
+            <strong>Subject:</strong> <span id="display-subject-name"></span>
+        </div>
+
+        <div class="exam-layout">
+            <div class="exam-main">
+                <div id="active-question-container"></div>
+                <button id="flag-btn" class="btn-flag" type="button" onclick="toggleFlagCurrent()">🚩 Flag for Review</button>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="prev-btn" type="button" onclick="prevQuestion()" style="width: auto;">Previous</button>
+                    <button class="btn" id="next-btn" type="button" onclick="nextQuestion()" style="width: auto;">Next</button>
+                </div>
+            </div>
+
+            <div class="exam-sidebar">
+                <h3>Question Panel</h3>
+                <div class="palette-grid" id="palette-grid"></div>
+                <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 8px;">
+                    <div class="legend-item"><div class="legend-color" style="background: white; border: 1px solid #cbd5e0;"></div> Unanswered</div>
+                    <div class="legend-item"><div class="legend-color" style="background: #c6f6d5; border: 1px solid #38a169;"></div> Answered</div>
+                    <div class="legend-item"><div class="legend-color" style="background: #fed7d7; border: 1px solid #e53e3e;"></div> Flagged</div>
+                </div>
+                <button class="btn" type="button" style="margin-top: 20px; background-color: var(--success-color);" onclick="confirmSubmit()">Submit Examination</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <div id="result-screen" class="card text-center">
+        <h2>MOEEP Assessment Summary Report</h2>
+        <p style="font-size: 13px; font-weight: 600; color: var(--primary-color); margin-top: -5px; margin-bottom: 10px;">Dilla Secondary School Online Exam System[cite: 2] — Prepared by Mr. Teferi Bekele[cite: 2]</p>
+        <p class="subtitle">
+            Candidate: <span id="result-student-name"></span> (<span id="result-student-gender"></span>) | 
+            Grade: <span id="result-student-grade"></span>-<span id="result-student-section"></span> | 
+            Roll ID: <span id="result-student-roll"></span><br>
+            Stream: <span id="result-student-stream"></span> | Region: <span id="result-student-region"></span> | Zone: <span id="result-student-zone"></span> | School: <span id="result-student-school"></span> | Subject: <span id="result-subject-name"></span>
+        </p>
+        <div class="score-display" id="final-score">0 / 0</div>
+        <p id="feedback-message" style="font-weight: 600;"></p>
+        <button class="btn" type="button" style="max-width: 200px; margin: 20px auto 0;" onclick="location.reload()">Log Out / Finish</button>
+    </div>
+
+    <!-- 5. TEACHER DASHBOARD SCREEN -->
+    <div id="teacher-dashboard" class="card">
+        <div class="admin-nav">
+            <div>
+                <h2>Teacher Portal - Academic Dashboard</h2>
+                <p class="subtitle" style="margin: 0;">Grade & Stream Assessment Oversight, Question Bank Management, and Marksheet Management</p>
+                <div style="font-size: 11px; color: #718096; font-style: italic; margin-top: 2px;">Dilla Secondary School Online Exam System[cite: 2] (Prepared by Mr. Teferi Bekele[cite: 2])</div>
+            </div>
+            <button class="btn btn-secondary" type="button" style="width: auto; padding: 6px 15px; margin: 0;" onclick="location.reload()">Sign Out</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTeacherTab('t-tab-overview')">Teacher Overview</button>
+            <button class="tab-btn" onclick="switchTeacherTab('t-tab-questions')">Manage Question Bank</button>
+            <button class="tab-btn" onclick="switchTeacherTab('t-tab-marks')">Grade & Stream Mark Entry</button>
+            <button class="tab-btn" onclick="switchTeacherTab('t-tab-reports')">Student Performance Reports</button>
+        </div>
+
+        <!-- TEACHER TAB 1: OVERVIEW -->
+        <div id="t-tab-overview" class="tab-content active">
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">Assigned Classes</h4>
+                    <span style="font-size: 24px; font-weight: bold;">Grade 11 & 12 (Natural/Social)</span>
+                </div>
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">Subjects Handled</h4>
+                    <span style="font-size: 24px; font-weight: bold;">IT, AGRI, Core Subjects</span>
+                </div>
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">Total Students</h4>
+                    <span id="teacher-total-students" style="font-size: 24px; font-weight: bold;">0</span>
+                </div>
+            </div>
+            <p>Welcome to the Teacher Dashboard for <strong>Dilla Secondary School Online Exam System[cite: 2]</strong> (Prepared by Mr. Teferi Bekele[cite: 2]). You have full authorization to manage exam question banks for targeted grades (Grade 11/12), review student rosters, input or update student marks across subjects like <strong>AGRI</strong> and <strong>IT</strong>, and generate complete performance summaries filtered strictly by grade and stream.</p>
+        </div>
+
+        <!-- TEACHER TAB 2: MANAGE QUESTION BANK -->
+        <div id="t-tab-questions" class="tab-content">
+            <h3>Add New Exam Question (Teacher Control)</h3>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teacher-q-grade">Target Grade Level</label>
+                        <select id="teacher-q-grade" onchange="updateTeacherQuestionSubjects()">
+                            <option value="11">Grade 11</option>
+                            <option value="12">Grade 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacher-q-stream">Target Stream</label>
+                        <select id="teacher-q-stream" onchange="updateTeacherQuestionSubjects()">
+                            <option value="Natural">Natural Sciences</option>
+                            <option value="Social">Social Sciences</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacher-q-subject">Target Subject</label>
+                        <select id="teacher-q-subject"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-q-text">Question Text</label>
+                    <textarea id="teacher-q-text" rows="2" placeholder="Type question statement here..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Option A</label><input type="text" id="t-opt-0"></div>
+                    <div class="form-group"><label>Option B</label><input type="text" id="t-opt-1"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Option C</label><input type="text" id="t-opt-2"></div>
+                    <div class="form-group"><label>Option D</label><input type="text" id="t-opt-3"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teacher-q-correct">Correct Option Index</label>
+                        <select id="teacher-q-correct">
+                            <option value="0">Option A</option>
+                            <option value="1">Option B</option>
+                            <option value="2">Option C</option>
+                            <option value="3">Option D</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-success" type="button" onclick="teacherAddQuestionToBank()">Save Question to System</button>
+                <div id="teacher-question-add-msg" style="margin-top: 10px; font-weight: bold; font-size: 13px;"></div>
+            </div>
+        </div>
+
+        <!-- TEACHER TAB 3: MARK ENTRY -->
+        <div id="t-tab-marks" class="tab-content">
+            <h3>Student Grade & Subject Mark Entry</h3>
+            <p style="font-size:13px; color:#718096;">Update continuous assessment or exam results for students. Incomplete fields default to null values.</p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Grade/Sec</th>
+                            <th>Stream</th>
+                            <th>IT Mark</th>
+                            <th>AGRI Mark</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-marks-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TEACHER TAB 4: REPORTS -->
+        <div id="t-tab-reports" class="tab-content">
+            <h3>Student Academic Performance Reports</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Stream</th>
+                            <th>Average Score</th>
+                            <th>Remark Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-reports-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. CENTRAL ADMIN MASTER CONTROL HUB SCREEN -->
+    <div id="admin-dashboard" class="card">
+        <div class="admin-nav">
+            <div>
+                <h2>Administrator Master Control Hub</h2>
+                <p class="subtitle" style="margin: 0;">Total System Control, Grade/Stream Governance & User Status Panel</p>
+                <div style="font-size: 11px; color: #718096; font-style: italic; margin-top: 2px;">Dilla Secondary School Online Exam System[cite: 2] (Prepared by Mr. Teferi Bekele[cite: 2])</div>
+            </div>
+            <button class="btn btn-secondary" type="button" style="width: auto; padding: 6px 15px; margin: 0;" onclick="location.reload()">Sign Out</button>
+        </div>
+
+        <!-- Emergency System Halt Banner Control Box -->
+        <div style="background: #fff5f5; border: 1px solid #feb2b2; padding: 15px; border-radius: 6px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h4 style="color: var(--danger-color); margin: 0 0 5px 0;">Emergency System Halt Switch</h4>
+                <p style="margin: 0; font-size: 13px; color: #718096;">Instantly stop or halt all active student exams and system access in case of emergency or security breach.</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="text" id="halt-reason-input" placeholder="Reason for halting..." style="width: 200px; padding: 6px 10px; font-size: 13px;">
+                <button class="btn btn-danger" type="button" style="width: auto; margin: 0; padding: 8px 16px;" onclick="triggerSystemHalt()">🛑 HALT SYSTEM NOW</button>
+            </div>
+        </div>
+
+        <!-- Unified Admin Master Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchAdminTab('tab-overview')">System Overview</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-students')">Manage Students & IDs</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-examsched')">Exam Scheduling</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-users')">User Online Status & Access</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-marksheet')">Master Marksheet & Grades</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-credentials')">Access Credentials</button>
+            <button class="tab-btn" onclick="switchAdminTab('tab-audit')">Audit & Submissions</button>
+        </div>
+
+        <!-- TAB 1: SYSTEM OVERVIEW -->
+        <div id="tab-overview" class="tab-content active">
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">Total Enrolled Students</h4>
+                    <span id="admin-total-students" style="font-size: 24px; font-weight: bold;">0</span>
+                </div>
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">Active Curriculum Subjects</h4>
+                    <span style="font-size: 24px; font-weight: bold;">10 (Inc. AGRI, IT)</span>
+                </div>
+                <div style="flex: 1; background: #f7fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); min-width: 200px;">
+                    <h4 style="margin:0 0 5px 0; color:var(--secondary-color);">System Status</h4>
+                    <span id="system-status-indicator" style="font-size: 20px; font-weight: bold; color: var(--success-color);">Fully Operational</span>
+                </div>
+            </div>
+            <p>Welcome to the ultimate Master Control Hub for the <strong>Dilla Secondary School Online Exam System[cite: 2]</strong> (Prepared by Mr. Teferi Bekele[cite: 2]). From this centralized dashboard, the administrator oversees user online statuses, schedules examination time windows, deletes users/students from the system, and maintains full governance over curriculum operations.</p>
+        </div>
+
+        <!-- TAB 2: MANAGE STUDENTS & IDS -->
+        <div id="tab-students" class="tab-content">
+            <h3>Student Registry & ID Configuration Control</h3>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+                <h4 style="margin-top:0;">Register New Student</h4>
+                <div class="form-row">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Abebe Kebede"></div>
+                    <div class="form-group"><label>Student ID (001-......)</label><input type="text" id="reg-id" value="001-2026-005"></div>
+                    <div class="form-group"><label>Grade</label><select id="reg-grade"><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div>
+                    <div class="form-group"><label>Section</label><select id="reg-sec"><option value="A">Section A</option><option value="B">Section B</option><option value="C">Section C</option></select></div>
+                    <div class="form-group"><label>Stream</label><select id="reg-stream"><option value="Natural">Natural</option><option value="Social">Social</option></select></div>
+                </div>
+                <button class="btn btn-success" type="button" onclick="addNewStudentRecord()">Add Student to System</button>
+                <div id="student-reg-msg" style="margin-top:10px; font-weight:bold; font-size:13px;"></div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Grade/Sec</th>
+                            <th>Stream</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-students-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: EXAM SCHEDULING -->
+        <div id="tab-examsched" class="tab-content">
+            <h3>Examination Time Window Scheduling</h3>
+            <p style="font-size: 13px; color: #718096;">Set start and end times for specific examination subjects. Students can only participate in exams during their active scheduled windows.</p>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); max-width: 600px; margin-bottom: 20px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Subject</label>
+                        <select id="sched-subject">
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="AGRI">Agriculture (AGRI)</option>
+                            <option value="Maths">Mathematics</option>
+                            <option value="English">English</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Geography">Geography</option>
+                            <option value="History">History</option>
+                            <option value="Economics">Economics</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Exam Start Date & Time</label>
+                        <input type="datetime-local" id="sched-start">
+                    </div>
+                    <div class="form-group">
+                        <label>Exam End Date & Time</label>
+                        <input type="datetime-local" id="sched-end">
+                    </div>
+                </div>
+                <button class="btn btn-success" type="button" onclick="saveExamSchedule()">Save Exam Schedule</button>
+                <div id="sched-msg" style="margin-top: 10px; font-weight: bold; font-size: 13px;"></div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject Key</th>
+                            <th>Start Window</th>
+                            <th>End Window</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-schedule-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: USER ONLINE STATUS & ACCESS -->
+        <div id="tab-users" class="tab-content">
+            <h3>Active User Online Status & System Management</h3>
+            <p style="font-size: 13px; color: #718096;">View who is currently online (including administrators and users) and exercise master power to delete system accounts.</p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account Username / ID</th>
+                            <th>Role / Name</th>
+                            <th>Online Status</th>
+                            <th>Admin Controls</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-status-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 5: MASTER MARKSHEET -->
+        <div id="tab-marksheet" class="tab-content">
+            <h3>Consolidated Master Marksheet</h3>
+            <p style="font-size:13px; color:#718096;">Complete grade visibility. Incomplete subjects display null values. Subject abbreviations: <strong>AGRI</strong> and <strong>IT</strong>.</p>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Stream</th>
+                            <th>English</th>
+                            <th>Maths</th>
+                            <th>Physics</th>
+                            <th>Chemistry</th>
+                            <th>Biology</th>
+                            <th>AGRI</th>
+                            <th>IT</th>
+                            <th>Average</th>
+                            <th>Remark</th>
+                            <th>Control</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-marksheet-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 6: ACCESS CREDENTIALS -->
+        <div id="tab-credentials" class="tab-content">
+            <h3>System Credential Settings</h3>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 4px; border: 1px solid var(--border-color); max-width: 500px;">
+                <div class="form-group">
+                    <label>Student Portal Username</label>
+                    <input type="text" id="cfg-student-user" value="Dilla secondary">
+                </div>
+                <div class="form-group">
+                    <label>Student Portal Password</label>
+                    <input type="text" id="cfg-student-pass" value="Dilla@2026">
+                </div>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+                <div class="form-group">
+                    <label>Teacher Portal Username</label>
+                    <input type="text" id="cfg-teacher-user" value="teacher">
+                </div>
+                <div class="form-group">
+                    <label>Teacher Portal Password</label>
+                    <input type="text" id="cfg-teacher-pass" value="teacher@2026">
+                </div>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+                <div class="form-group">
+                    <label>Admin Control Username</label>
+                    <input type="text" id="cfg-admin-user" value="admin">
+                </div>
+                <div class="form-group">
+                    <label>Admin Control Password</label>
+                    <input type="text" id="cfg-admin-pass" value="admin@2026">
+                </div>
+                <button class="btn" type="button" onclick="updateCredentials()">Update Credentials</button>
+                <div id="cred-update-msg" style="margin-top: 10px; font-weight: bold; font-size: 13px; color: var(--success-color);"></div>
+            </div>
+        </div>
+
+        <!-- TAB 7: AUDIT & SUBMISSIONS -->
+        <div id="tab-audit" class="tab-content">
+            <h3>Candidate Assessment Log & Audit</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Candidate Name</th>
+                            <th>Roll ID</th>
+                            <th>Grade/Sec</th>
+                            <th>Stream</th>
+                            <th>School</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-results-body">
+                        <tr>
+                            <td colspan="8" class="text-center" style="color: #718096; padding: 20px;">No assessment submissions recorded yet during this session.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // System Halt State Variable
+    let isSystemHalted = false;
+
+    // Track active logged-in user role/username and password change status & online states
+    let activeSessionUser = null;
+    let activeUserRole = null;
+
+    let userAccountRegistry = [
+        { username: "Dilla secondary", name: "Student Portal Account", role: "Student", isOnline: false },
+        { username: "teacher", name: "Primary Faculty Account", role: "Teacher", isOnline: false },
+        { username: "admin", name: "System Administrator", role: "Admin", isOnline: false }
+    ];
+
+    let userPasswordChangedStates = {
+        "Dilla secondary": false,
+        "teacher": false,
+        "admin": false
+    };
+
+    // Exam Schedules Database (Subject key -> { start: Date, end: Date })
+    let examSchedules = {
+        IT: { start: null, end: null },
+        AGRI: { start: null, end: null },
+        Maths: { start: null, end: null },
+        English: { start: null, end: null },
+        Physics: { start: null, end: null },
+        Chemistry: { start: null, end: null },
+        Biology: { start: null, end: null },
+        Geography: { start: null, end: null },
+        History: { start: null, end: null },
+        Economics: { start: null, end: null }
+    };
+
+    // Strict Grade and Stream Subject Mappings for Ethiopian Curriculum (AGRI & IT applied)
+    const grade11NaturalSubjects = [
+        { id: "English", name: "Grade 11 English" },
+        { id: "Maths", name: "Grade 11 Mathematics (Natural)" },
+        { id: "Physics", name: "Grade 11 Physics" },
+        { id: "Chemistry", name: "Grade 11 Chemistry" },
+        { id: "Biology", name: "Grade 11 Biology" },
+        { id: "AGRI", name: "Grade 11 Agriculture (AGRI)" },
+        { id: "IT", name: "Grade 11 Information Technology (IT)" }
+    ];
+
+    const grade11SocialSubjects = [
+        { id: "English", name: "Grade 11 English" },
+        { id: "Maths", name: "Grade 11 Mathematics (Social)" },
+        { id: "Geography", name: "Grade 11 Geography" },
+        { id: "History", name: "Grade 11 History" },
+        { id: "Economics", name: "Grade 11 Economics" },
+        { id: "IT", name: "Grade 11 Information Technology (IT)" }
+    ];
+
+    const grade12NaturalSubjects = [
+        { id: "English", name: "Grade 12 English" },
+        { id: "Maths", name: "Grade 12 Mathematics (Natural)" },
+        { id: "Physics", name: "Grade 12 Physics" },
+        { id: "Chemistry", name: "Grade 12 Chemistry" },
+        { id: "Biology", name: "Grade 12 Biology" },
+        { id: "AGRI", name: "Grade 12 Agriculture (AGRI)" },
+        { id: "IT", name: "Grade 12 Information Technology (IT)" }
+    ];
+
+    const grade12SocialSubjects = [
+        { id: "English", name: "Grade 12 English" },
+        { id: "Maths", name: "Grade 12 Mathematics (Social)" },
+        { id: "Geography", name: "Grade 12 Geography" },
+        { id: "History", name: "Grade 12 History" },
+        { id: "Economics", name: "Grade 12 Economics" },
+        { id: "IT", name: "Grade 12 Information Technology (IT)" }
+    ];
+
+    function updateSubjects() {
+        const grade = document.getElementById("student-grade").value;
+        const stream = document.getElementById("student-stream").value;
+        const subjectSelector = document.getElementById("subject-selector");
+        subjectSelector.innerHTML = "";
+
+        let list = [];
+        if (grade === "11") {
+            list = (stream === "Natural") ? grade11NaturalSubjects : grade11SocialSubjects;
+        } else {
+            list = (stream === "Natural") ? grade12NaturalSubjects : grade12SocialSubjects;
+        }
+
+        list.forEach(sub => {
+            let opt = document.createElement("option");
+            opt.value = sub.id;
+            opt.innerText = sub.name;
+            subjectSelector.appendChild(opt);
+        });
+
+        checkExamSchedulePreCheck();
+    }
+
+    function updateTeacherQuestionSubjects() {
+        const grade = document.getElementById("teacher-q-grade").value;
+        const stream = document.getElementById("teacher-q-stream").value;
+        const subjectSelector = document.getElementById("teacher-q-subject");
+        subjectSelector.innerHTML = "";
+
+        let list = [];
+        if (grade === "11") {
+            list = (stream === "Natural") ? grade11NaturalSubjects : grade11SocialSubjects;
+        } else {
+            list = (stream === "Natural") ? grade12NaturalSubjects : grade12SocialSubjects;
+        }
+
+        list.forEach(sub => {
+            let opt = document.createElement("option");
+            opt.value = sub.id;
+            opt.innerText = sub.name;
+            subjectSelector.appendChild(opt);
+        });
+    }
+
+    function updateStreamOptions() {
+        updateSubjects();
+    }
+
+    function populateSections() {
+        const sectionSelect = document.getElementById("student-section");
+        sectionSelect.innerHTML = "";
+        for (let i = 0; i < 26; i++) {
+            let char = String.fromCharCode(65 + i);
+            let opt = document.createElement("option");
+            opt.value = char;
+            opt.innerText = "Section " + char;
+            if (char === "A") opt.selected = true;
+            sectionSelect.appendChild(opt);
+        }
+    }
+
+    window.onload = function() {
+        checkSystemStatus();
+        updateSubjects();
+        updateTeacherQuestionSubjects();
+        populateSections();
+        renderAdminMasterData();
+        renderTeacherMasterData();
+    };
+
+    function checkSystemStatus() {
+        if (isSystemHalted) {
+            document.getElementById("system-halted-screen").style.display = "block";
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("password-setup-screen").style.display = "none";
+            document.getElementById("student-setup-screen").style.display = "none";
+            document.getElementById("exam-screen").style.display = "none";
+            document.getElementById("result-screen").style.display = "none";
+            document.getElementById("teacher-dashboard").style.display = "none";
+            document.getElementById("admin-dashboard").style.display = "none";
+        } else {
+            document.getElementById("system-halted-screen").style.display = "none";
+            document.getElementById("login-screen").style.display = "block";
+        }
+    }
+
+    function triggerSystemHalt() {
+        const reason = document.getElementById("halt-reason-input").value.trim() || "Emergency stop engaged by administrator.";
+        isSystemHalted = true;
+        document.getElementById("halt-reason-box").innerText = "Reason: " + reason;
+        
+        if (typeof timerInterval !== 'undefined') {
+            clearInterval(timerInterval);
+        }
+
+        checkSystemStatus();
+        alert("CRITICAL: System has been halted successfully. All portals are now locked down.");
+    }
+
+    // Full Question Data Bank Repository including AGRI and IT
+    const examDataBanks = {
+        IT: [
+            { q: "Which of the following is false about Good digital Citizenship?", options: ["Using technology to make their voice heard by global community.", "Determining the validity of online sources of information.", "Engaging respectfully online with people who have same beliefs.", "Using technology to make their community better."], answer: 2 },
+            { q: "A responsible use of technology by any one who uses computers and the Internet to engage with society.", options: ["Digital identity", "Digital citizenship", "Digital collaboration", "Digital Component"], answer: 1 },
+            { q: "In a relational database, a \"record\" is also known as.", options: ["Field", "Column", "Row", "Table"], answer: 2 },
+            { q: "An act which is done by poor digital Citizenship.", options: ["Ignoring internet safety", "Empathize", "positivity", "long lasting connection"], answer: 0 }
+        ],
+        Maths: [
+            { q: "What is the derivative of x^2 with respect to x?", options: ["x", "2x", "x^2", "2"], answer: 1 },
+            { q: "What is the value of Pi (π) to two decimal places?", options: ["3.12", "3.14", "3.16", "3.18"], answer: 1 }
+        ],
+        English: [
+            { q: "Choose the correct synonym for 'Benevolent':", options: ["Hostile", "Kind", "Selfish", "Cruel"], answer: 1 }
+        ],
+        Physics: [
+            { q: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Watt"], answer: 2 }
+        ],
+        Chemistry: [
+            { q: "What is the chemical symbol for Gold?", options: ["Ag", "Au", "Gd", "Go"], answer: 1 }
+        ],
+        Biology: [
+            { q: "Which cell organelle is known as the powerhouse of the cell?", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi apparatus"], answer: 2 }
+        ],
+        AGRI: [
+            { q: "The practice of growing multiple crops simultaneously on the same piece of land is called:", options: ["Monoculture", "Intercropping", "Fallowing", "Crop rotation"], answer: 1 },
+            { q: "Which soil type holds the highest amount of water?", options: ["Sand", "Silt", "Clay", "Loam"], answer: 2 }
+        ],
+        Geography: [
+            { q: "Which is the longest river in the world?", options: ["Amazon", "Nile", "Mississippi", "Yangtze"], answer: 1 }
+        ],
+        History: [
+            { q: "In which year did the Battle of Adwa take place?", options: ["1896", "1941", "1935", "1910"], answer: 0 }
+        ],
+        Economics: [
+            { q: "What does GDP stand for?", options: ["General Domestic Production", "Gross Domestic Product", "Gross Domestic Price", "Global Data Protection"], answer: 1 }
+        ]
+    };
+
+    // Central Master Student Registry Database with 001-...... ID formatting & null grade defaults
+    let masterStudents = [
+        { id: "001-2026-001", name: "Temesgen Adugna", gradeSec: "11-A", stream: "Natural", marks: { English: 85, Maths: 78, Physics: 90, Chemistry: 88, Biology: 92, AGRI: 80, IT: 95 } },
+        { id: "001-2026-002", name: "Bethlehem Getachew", gradeSec: "11-B", stream: "Natural", marks: { English: 80, Maths: 82, Physics: null, Chemistry: 85, Biology: null, AGRI: 78, IT: 88 } },
+        { id: "001-2026-003", name: "Dawit Yohannes", gradeSec: "12-A", stream: "Social", marks: { English: 75, Maths: 70, Geography: 80, History: 85, Economics: null, IT: 82 } },
+        { id: "001-2026-004", name: "Hana Kebede", gradeSec: "12-C", stream: "Natural", marks: { English: null, Maths: null, Physics: null, Chemistry: null, Biology: null, AGRI: null, IT: null } }
+    ];
+
+    let globalSubmissions = [];
+
+    // System Credentials State
+    let credentials = {
+        studentUser: "Dilla secondary",
+        studentPass: "Dilla@2026",
+        teacherUser: "teacher",
+        teacherPass: "teacher@2026",
+        adminUser: "admin",
+        adminPass: "admin@2026"
+    };
+
+    let questionsData = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let flaggedQuestions = [];
+    let timerInterval;
+    let timeLeft = 30 * 60;
+
+    function authenticateUser() {
+        if (isSystemHalted) {
+            alert("System is currently halted by administrator.");
+            return;
+        }
+
+        const userInput = document.getElementById("login-username").value.trim();
+        const passInput = document.getElementById("login-password").value.trim();
+        const errorDiv = document.getElementById("main-login-error");
+
+        let matchedRole = null;
+        let matchedUserKey = null;
+
+        if (userInput === credentials.studentUser && passInput === credentials.studentPass) {
+            matchedRole = "student";
+            matchedUserKey = credentials.studentUser;
+        } else if (userInput === credentials.teacherUser && passInput === credentials.teacherPass) {
+            matchedRole = "teacher";
+            matchedUserKey = credentials.teacherUser;
+        } else if (userInput === credentials.adminUser && passInput === credentials.adminPass) {
+            matchedRole = "admin";
+            matchedUserKey = credentials.adminUser;
+        }
+
+        if (matchedRole) {
+            errorDiv.style.display = "none";
+            activeSessionUser = matchedUserKey;
+            activeUserRole = matchedRole;
+
+            // Mark user online in registry
+            let acc = userAccountRegistry.find(u => u.username === matchedUserKey);
+            if (acc) acc.isOnline = true;
+
+            // Check if user has updated password yet
+            if (!userPasswordChangedStates[matchedUserKey]) {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("password-setup-screen").style.display = "block";
+            } else {
+                proceedAfterLogin(matchedRole);
+            }
+        } else {
+            errorDiv.innerText = "Authentication Failed: Invalid Username or Password.";
+            errorDiv.style.display = "block";
+        }
+    }
+
+    function saveNewPassword() {
+        const newPass = document.getElementById("new-pass-input").value.trim();
+        const confirmPass = document.getElementById("confirm-pass-input").value.trim();
+        const errorDiv = document.getElementById("password-setup-error");
+
+        if (!newPass || !confirmPass) {
+            errorDiv.innerText = "Please fill out both password fields.";
+            errorDiv.style.display = "block";
+            return;
+        }
+
+        if (newPass !== confirmPass) {
+            errorDiv.innerText = "New passwords do not match. Please re-enter.";
+            errorDiv.style.display = "block";
+            return;
+        }
+
+        if (newPass.length < 6) {
+            errorDiv.innerText = "Password must be at least 6 characters long.";
+            errorDiv.style.display = "block";
+            return;
+        }
+
+        if (activeSessionUser === credentials.studentUser) {
+            credentials.studentPass = newPass;
+        } else if (activeSessionUser === credentials.teacherUser) {
+            credentials.teacherPass = newPass;
+        } else if (activeSessionUser === credentials.adminUser) {
+            credentials.adminPass = newPass;
+        }
+
+        userPasswordChangedStates[activeSessionUser] = true;
+        errorDiv.style.display = "none";
+        document.getElementById("password-setup-screen").style.display = "none";
+
+        let role = "student";
+        if (activeSessionUser === credentials.teacherUser) role = "teacher";
+        if (activeSessionUser === credentials.adminUser) role = "admin";
+
+        alert("New password successfully configured! You may now participate in the system.");
+        proceedAfterLogin(role);
+    }
+
+    function proceedAfterLogin(role) {
+        if (role === "student") {
+            document.getElementById("student-setup-screen").style.display = "block";
+            checkExamSchedulePreCheck();
+        } else if (role === "teacher") {
+            document.getElementById("teacher-dashboard").style.display = "block";
+            renderTeacherMasterData();
+        } else if (role === "admin") {
+            document.getElementById("admin-dashboard").style.display = "block";
+            renderAdminMasterData();
+        }
+    }
+
+    function switchAdminTab(tabId) {
+        document.querySelectorAll('#admin-dashboard .tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('#admin-dashboard .tab-btn').forEach(el => el.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+        if (tabId === 'tab-users') {
+            renderAdminUsersStatus();
+        }
+    }
+
+    function switchTeacherTab(tabId) {
+        document.querySelectorAll('#teacher-dashboard .tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('#teacher-dashboard .tab-btn').forEach(el => el.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function saveExamSchedule() {
+        const subKey = document.getElementById("sched-subject").value;
+        const startVal = document.getElementById("sched-start").value;
+        const endVal = document.getElementById("sched-end").value;
+        const msg = document.getElementById("sched-msg");
+
+        if (!startVal || !endVal) {
+            msg.style.color = "var(--danger-color)";
+            msg.innerText = "Please specify both start and end times.";
+            return;
+        }
+
+        examSchedules[subKey] = {
+            start: new Date(startVal),
+            end: new Date(endVal)
+        };
+
+        msg.style.color = "var(--success-color)";
+        msg.innerText = `Successfully scheduled exam window for ${subKey}!`;
+        renderExamScheduleTable();
+    }
+
+    function renderExamScheduleTable() {
+        const schedBody = document.getElementById("admin-schedule-body");
+        schedBody.innerHTML = "";
+        for (let sub in examSchedules) {
+            let item = examSchedules[sub];
+            let startStr = item.start ? item.start.toLocaleString() : '<span class="empty-cell">Not Scheduled</span>';
+            let endStr = item.end ? item.end.toLocaleString() : '<span class="empty-cell">Not Scheduled</span>';
+            let statusStr = '<span class="status-badge status-offline">Unrestricted / Closed</span>';
+            
+            if (item.start && item.end) {
+                let now = new Date();
+                if (now >= item.start && now <= item.end) {
+                    statusStr = '<span class="status-badge status-online">Active Window</span>';
+                } else if (now < item.start) {
+                    statusStr = '<span class="status-badge" style="background:#feebc8; color:#c05621;">Upcoming</span>';
+                } else {
+                    statusStr = '<span class="status-badge" style="background:#fed7d7; color:#9b2c2c;">Expired</span>';
+                }
+            }
+
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${sub}</strong></td>
+                <td>${startStr}</td>
+                <td>${endStr}</td>
+                <td>${statusStr}</td>
+            `;
+            schedBody.appendChild(tr);
+        }
+    }
+
+    function checkExamSchedulePreCheck() {
+        const subjectSelector = document.getElementById("subject-selector");
+        if (!subjectSelector || subjectSelector.options.length === 0) return;
+        const subKey = subjectSelector.value;
+        const sched = examSchedules[subKey];
+        const noticeBox = document.getElementById("exam-schedule-notice");
+        const noticeText = document.getElementById("notice-timing-text");
+        const startBtn = document.getElementById("start-exam-btn");
+
+        if (sched && sched.start && sched.end) {
+            noticeBox.style.display = "block";
+            noticeText.innerText = `${sched.start.toLocaleString()} to ${sched.end.toLocaleString()}`;
+            
+            let now = new Date();
+            if (now < sched.start) {
+                startBtn.disabled = true;
+                startBtn.style.background = "#cbd5e0";
+                noticeText.innerText += " (Status: Exam has not started yet)";
+            } else if (now > sched.end) {
+                startBtn.disabled = true;
+                startBtn.style.background = "#cbd5e0";
+                noticeText.innerText += " (Status: Exam window has closed)";
+            } else {
+                startBtn.disabled = false;
+                startBtn.style.background = "";
+                noticeText.innerText += " (Status: Window is Open Now!)";
+            }
+        } else {
+            noticeBox.style.display = "none";
+            startBtn.disabled = false;
+            startBtn.style.background = "";
+        }
+    }
+
+    function renderAdminUsersStatus() {
+        const usersBody = document.getElementById("admin-users-status-body");
+        usersBody.innerHTML = "";
+
+        userAccountRegistry.forEach(acc => {
+            let statusBadge = acc.isOnline ? '<span class="status-badge status-online">🟢 Online</span>' : '<span class="status-badge status-offline">⚪ Offline</span>';
+            let controlBtn = (acc.role !== "Admin") ? `<button class="btn btn-danger" style="padding: 3px 8px; font-size: 11px;" onclick="deleteSystemUser('${acc.username}')">Delete User</button>` : `<span style="font-size: 12px; color: #718096;">Protected Root</span>`;
+
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${acc.username}</strong></td>
+                <td>${acc.name} (${acc.role})</td>
+                <td>${statusBadge}</td>
+                <td>${controlBtn}</td>
+            `;
+            usersBody.appendChild(tr);
+        });
+    }
+
+    function deleteSystemUser(username) {
+        if (confirm("Are you sure you want to delete user account: " + username + " from the system?")) {
+            userAccountRegistry = userAccountRegistry.filter(u => u.username !== username);
+            masterStudents = masterStudents.filter(s => s.id !== username);
+            renderAdminUsersStatus();
+            renderAdminMasterData();
+            alert("User account successfully deleted from system.");
+        }
+    }
+
+    function addNewStudentRecord() {
+        const name = document.getElementById("reg-name").value.trim();
+        const id = document.getElementById("reg-id").value.trim();
+        const grade = document.getElementById("reg-grade").value;
+        const sec = document.getElementById("reg-sec").value;
+        const stream = document.getElementById("reg-stream").value;
+        const msg = document.getElementById("student-reg-msg");
+
+        if (!name || !id) {
+            msg.style.color = "var(--danger-color)";
+            msg.innerText = "Please provide both student name and ID.";
+            return;
+        }
+
+        masterStudents.push({
+            id: id,
+            name: name,
+            gradeSec: `${grade}-${sec}`,
+            stream: stream,
+            marks: { English: null, Maths: null, Physics: null, Chemistry: null, Biology: null, AGRI: null, IT: null, Geography: null, History: null, Economics: null }
+        });
+
+        userAccountRegistry.push({
+            username: id,
+            name: name,
+            role: "Student",
+            isOnline: false
+        });
+
+        msg.style.color = "var(--success-color)";
+        msg.innerText = `Successfully registered ${name} with ID ${id}!`;
+        document.getElementById("reg-name").value = "";
+        renderAdminMasterData();
+        renderTeacherMasterData();
+        renderAdminUsersStatus();
+    }
+
+    function deleteStudentRecord(id) {
+        if (confirm("Are you sure you want to delete student ID: " + id + "?")) {
+            masterStudents = masterStudents.filter(s => s.id !== id);
+            userAccountRegistry = userAccountRegistry.filter(u => u.username !== id);
+            renderAdminMasterData();
+            renderTeacherMasterData();
+            renderAdminUsersStatus();
+        }
+    }
+
+    function editStudentMarks(id) {
+        let student = masterStudents.find(s => s.id === id);
+        if (!student) return;
+
+        let itScore = prompt("Enter IT Score for " + student.name + " (or leave blank for null):", student.marks.IT !== null && student.marks.IT !== undefined ? student.marks.IT : "");
+        if (itScore !== null) {
+            student.marks.IT = itScore === "" ? null : parseInt(itScore);
+        }
+
+        let agriScore = prompt("Enter AGRI Score for " + student.name + " (or leave blank for null):", student.marks.AGRI !== null && student.marks.AGRI !== undefined ? student.marks.AGRI : "");
+        if (agriScore !== null) {
+            student.marks.AGRI = agriScore === "" ? null : parseInt(agriScore);
+        }
+
+        renderAdminMasterData();
+        renderTeacherMasterData();
+        alert("Master marksheet updated successfully.");
+    }
+
+    function teacherAddQuestionToBank() {
+        const targetGrade = document.getElementById("teacher-q-grade").value;
+        const targetStream = document.getElementById("teacher-q-stream").value;
+        const subKey = document.getElementById("teacher-q-subject").value;
+        const qText = document.getElementById("teacher-q-text").value.trim();
+        const opt0 = document.getElementById("t-opt-0").value.trim();
+        const opt1 = document.getElementById("t-opt-1").value.trim();
+        const opt2 = document.getElementById("t-opt-2").value.trim();
+        const opt3 = document.getElementById("t-opt-3").value.trim();
+        const correctIdx = parseInt(document.getElementById("teacher-q-correct").value);
+        const msgDiv = document.getElementById("teacher-question-add-msg");
+
+        if (!qText || !opt0 || !opt1 || !opt2 || !opt3) {
+            msgDiv.style.color = "var(--danger-color)";
+            msgDiv.innerText = "Error: Please fill out all question fields and options.";
+            return;
+        }
+
+        if (!examDataBanks[subKey]) {
+            examDataBanks[subKey] = [];
+        }
+
+        examDataBanks[subKey].push({
+            grade: targetGrade,
+            stream: targetStream,
+            q: qText,
+            options: [opt0, opt1, opt2, opt3],
+            answer: correctIdx
+        });
+
+        msgDiv.style.color = "var(--success-color)";
+        msgDiv.innerText = `Successfully added Grade ${targetGrade} (${targetStream}) question to ${subKey} bank!`;
+
+        document.getElementById("teacher-q-text").value = "";
+        document.getElementById("t-opt-0").value = "";
+        document.getElementById("t-opt-1").value = "";
+        document.getElementById("t-opt-2").value = "";
+        document.getElementById("t-opt-3").value = "";
+    }
+
+    function updateCredentials() {
+        const sUser = document.getElementById("cfg-student-user").value.trim();
+        const sPass = document.getElementById("cfg-student-pass").value.trim();
+        const tUser = document.getElementById("cfg-teacher-user").value.trim();
+        const tPass = document.getElementById("cfg-teacher-pass").value.trim();
+        const aUser = document.getElementById("cfg-admin-user").value.trim();
+        const aPass = document.getElementById("cfg-admin-pass").value.trim();
+        const msg = document.getElementById("cred-update-msg");
+
+        if (!sUser || !sPass || !tUser || !tPass || !aUser || !aPass) {
+            msg.style.color = "var(--danger-color)";
+            msg.innerText = "All credential fields are required.";
+            return;
+        }
+
+        credentials.studentUser = sUser;
+        credentials.studentPass = sPass;
+        credentials.teacherUser = tUser;
+        credentials.teacherPass = tPass;
+        credentials.adminUser = aUser;
+        credentials.adminPass = aPass;
+
+        msg.style.color = "var(--success-color)";
+        msg.innerText = "System login credentials updated successfully!";
+    }
+
+    function startExam() {
+        if (isSystemHalted) {
+            alert("System is currently halted by administrator.");
+            return;
+        }
+
+        const subjectSelector = document.getElementById("subject-selector");
+        const selectedSubjectKey = subjectSelector.value;
+        const sched = examSchedules[selectedSubjectKey];
+
+        if (sched && sched.start && sched.end) {
+            let now = new Date();
+            if (now < sched.start || now > sched.end) {
+                alert("Examination window is not currently open for this subject.");
+                return;
+            }
+        }
+
+        const studentName = document.getElementById("student-name").value.trim();
+        const studentGender = document.getElementById("student-gender").value;
+        const studentGrade = document.getElementById("student-grade").value;
+        const studentSection = document.getElementById("student-section").value;
+        const studentRoll = document.getElementById("student-roll").value.trim();
+        const studentStream = document.getElementById("student-stream").value;
+        const studentRegion = document.getElementById("student-region").value.trim();
+        const studentZone = document.getElementById("student-zone").value.trim();
+        const studentSchool = document.getElementById("student-school").value.trim();
+        const subjectName = subjectSelector.options[subjectSelector.selectedIndex].text;
+        const errorDiv = document.getElementById("setup-error");
+
+        if (!studentName || !studentRoll || !studentRegion || !studentZone || !studentSchool) {
+            errorDiv.innerText = "Please fill out all required student profile parameters.";
+            errorDiv.style.display = "block";
+            return;
+        }
+
+        errorDiv.style.display = "none";
+        questionsData = examDataBanks[selectedSubjectKey] || examDataBanks["IT"];
+
+        userAnswers = new Array(questionsData.length).fill(null);
+        flaggedQuestions = new Array(questionsData.length).fill(false);
+        currentQuestionIndex = 0;
+        timeLeft = 30 * 60;
+
+        document.getElementById("student-setup-screen").style.display = "none";
+        document.getElementById("exam-screen").style.display = "block";
+        
+        document.getElementById("active-subject-title").innerText = subjectName + " Examination";
+        document.getElementById("display-student-name").innerText = studentName;
+        document.getElementById("display-student-gender").innerText = studentGender;
+        document.getElementById("display-student-grade").innerText = studentGrade;
+        document.getElementById("display-student-section").innerText = studentSection;
+        document.getElementById("display-student-roll").innerText = studentRoll;
+        document.getElementById("display-student-stream").innerText = studentStream;
+        document.getElementById("display-student-region").innerText = studentRegion;
+        document.getElementById("display-student-zone").innerText = studentZone;
+        document.getElementById("display-student-school").innerText = studentSchool;
+        document.getElementById("display-subject-name").innerText = subjectName;
+
+        renderQuestion(currentQuestionIndex);
+        buildPalette();
+        startTimer();
+    }
+
+    function renderQuestion(index) {
+        if (isSystemHalted) return;
+        currentQuestionIndex = index;
+        const container = document.getElementById("active-question-container");
+        const item = questionsData[index];
+
+        let html = `
+            <div class="question-container">
+                <div class="question-title">Question ${index + 1} of ${questionsData.length}<br><br>${item.q}</div>
+                <ul class="options-list">
+        `;
+
+        item.options.forEach((opt, optIndex) => {
+            let isChecked = (userAnswers[index] === optIndex) ? "checked" : "";
+            html += `
+                <li>
+                    <label>
+                        <input type="radio" name="current_option" value="${optIndex}" ${isChecked} onchange="saveAnswer(${index}, ${optIndex})">
+                        ${String.fromCharCode(65 + optIndex)}. ${opt}
+                    </label>
+                </li>
+            `;
+        });
+
+        html += `</ul></div>`;
+        container.innerHTML = html;
+
+        document.getElementById("prev-btn").style.display = (index === 0) ? "none" : "block";
+        document.getElementById("next-btn").innerText = (index === questionsData.length - 1) ? "Review Finish" : "Next";
+
+        const flagBtn = document.getElementById("flag-btn");
+        if (flaggedQuestions[index]) {
+            flagBtn.innerText = "🚩 Unflag Question";
+            flagBtn.classList.add("flagged");
+        } else {
+            flagBtn.innerText = "🚩 Flag for Review";
+            flagBtn.classList.remove("flagged");
+        }
+
+        updatePaletteUI();
+    }
+
+    function saveAnswer(qIndex, optIndex) {
+        userAnswers[qIndex] = optIndex;
+        updatePaletteUI();
+    }
+
+    function toggleFlagCurrent() {
+        flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+        renderQuestion(currentQuestionIndex);
+    }
+
+    function nextQuestion() {
+        if (currentQuestionIndex < questionsData.length - 1) {
+            renderQuestion(currentQuestionIndex + 1);
+        } else {
+            confirmSubmit();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            renderQuestion(currentQuestionIndex - 1);
+        }
+    }
+
+    function buildPalette() {
+        const grid = document.getElementById("palette-grid");
+        let html = "";
+        for (let i = 0; i < questionsData.length; i++) {
+            html += `<button class="palette-btn" type="button" id="palette-btn-${i}" onclick="renderQuestion(${i})">${i + 1}</button>`;
+        }
+        grid.innerHTML = html;
+        updatePaletteUI();
+    }
+
+    function updatePaletteUI() {
+        for (let i = 0; i < questionsData.length; i++) {
+            const btn = document.getElementById(`palette-btn-${i}`);
+            if (!btn) continue;
+
+            btn.className = "palette-btn";
+            if (i === currentQuestionIndex) {
+                btn.classList.add("current");
+            }
+            if (flaggedQuestions[i]) {
+                btn.classList.add("flagged");
+            } else if (userAnswers[i] !== null) {
+                btn.classList.add("answered");
+            }
+        }
+    }
+
+    function startTimer() {
+        const timerDisplay = document.getElementById("timer");
+        timerInterval = setInterval(() => {
+            if (isSystemHalted) {
+                clearInterval(timerInterval);
+                return;
+            }
+
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+
+            timerDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! Session terminating and auto-submitting.");
+                submitExam();
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    function confirmSubmit() {
+        if (isSystemHalted) return;
+        let unansweredCount = userAnswers.filter(a => a === null).length;
+        let flaggedCount = flaggedQuestions.filter(f => f === true).length;
+        
+        let msg = "Are you sure you want to finalize and submit your examination?";
+        if (unansweredCount > 0) {
+            msg += `\nWarning: You have ${unansweredCount} unanswered questions.`;
+        }
+        if (flaggedCount > 0) {
+            msg += `\nNotice: You have ${flaggedCount} flagged questions.`;
+        }
+
+        if (confirm(msg)) {
+            submitExam();
+        }
+    }
+
+    function submitExam() {
+        if (isSystemHalted) return;
+        clearInterval(timerInterval);
+        let score = 0;
+
+        userAnswers.forEach((ans, index) => {
+            if (ans !== null && ans === questionsData[index].answer) {
+                score++;
+            }
+        });
+
+        const studentName = document.getElementById("student-name").value.trim();
+        const studentGender = document.getElementById("student-gender").value;
+        const studentGrade = document.getElementById("student-grade").value;
+        const studentSection = document.getElementById("student-section").value;
+        const studentRoll = document.getElementById("student-roll").value.trim();
+        const studentStream = document.getElementById("student-stream").value;
+        const studentRegion = document.getElementById("student-region").value.trim();
+        const studentZone = document.getElementById("student-zone").value.trim();
+        const studentSchool = document.getElementById("student-school").value.trim();
+        const subjectSelector = document.getElementById("subject-selector");
+        const subjectName = subjectSelector.options[subjectSelector.selectedIndex].text;
+
+        const percentage = Math.round((score / questionsData.length) * 100);
+        let statusText = percentage >= 50 ? "PASS" : "REMEDIAL";
+
+        globalSubmissions.push({
+            name: studentName,
+            roll: studentRoll,
+            gradeSec: `${studentGrade}-${studentSection}`,
+            stream: studentStream,
+            school: studentSchool,
+            subject: subjectName,
+            scoreStr: `${score} / ${questionsData.length} (${percentage}%)`,
+            status: statusText
+        });
+
+        document.getElementById("exam-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+        
+        document.getElementById("result-student-name").innerText = studentName;
+        document.getElementById("result-student-gender").innerText = studentGender;
+        document.getElementById("result-student-grade").innerText = studentGrade;
+        document.getElementById("result-student-section").innerText = studentSection;
+        document.getElementById("result-student-roll").innerText = studentRoll;
+        document.getElementById("result-student-stream").innerText = studentStream;
+        document.getElementById("result-student-region").innerText = studentRegion;
+        document.getElementById("result-student-zone").innerText = studentZone;
+        document.getElementById("result-student-school").innerText = studentSchool;
+        document.getElementById("result-subject-name").innerText = subjectName;
+        
+        document.getElementById("final-score").innerText = `${score} / ${questionsData.length}`;
+        
+        let feedback = percentage >= 70 ? "Result Status: PASS (Competent Performance)" : (percentage >= 50 ? "Result Status: PASS (Satisfactory)" : "Result Status: REMEDIAL REQUIRED");
+        document.getElementById("feedback-message").innerText = feedback;
+    }
+
+    function renderTeacherMasterData() {
+        document.getElementById("teacher-total-students").innerText = masterStudents.length;
+
+        const tMarksBody = document.getElementById("teacher-marks-body");
+        tMarksBody.innerHTML = "";
+        masterStudents.forEach(s => {
+            let m = s.marks || {};
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${s.id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.gradeSec}</td>
+                <td>${s.stream}</td>
+                <td>${m.IT !== null && m.IT !== undefined ? m.IT : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.AGRI !== null && m.AGRI !== undefined ? m.AGRI : '<span class="empty-cell">null</span>'}</td>
+                <td><button class="btn btn-outline" onclick="editStudentMarks('${s.id}')">Update Marks</button></td>
+            `;
+            tMarksBody.appendChild(tr);
+        });
+
+        const tReportsBody = document.getElementById("teacher-reports-body");
+        tReportsBody.innerHTML = "";
+        masterStudents.forEach(s => {
+            let m = s.marks || {};
+            let scores = [m.English, m.Maths, m.Physics, m.Chemistry, m.Biology, m.AGRI, m.IT, m.Geography, m.History, m.Economics].filter(x => x !== null && x !== undefined);
+            let avgDisplay = null;
+            let remarkDisplay = null;
+
+            if (scores.length > 0) {
+                let sum = scores.reduce((a, b) => a + b, 0);
+                let avg = Math.round(sum / scores.length);
+                avgDisplay = avg + "%";
+            }
+
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${s.id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.stream}</td>
+                <td><strong>${avgDisplay !== null ? avgDisplay : '<span class="empty-cell">null</span>'}</strong></td>
+                <td>${remarkDisplay !== null ? remarkDisplay : '<span class="empty-cell">null</span>'}</td>
+            `;
+            tReportsBody.appendChild(tr);
+        });
+    }
+
+    function renderAdminMasterData() {
+        document.getElementById("admin-total-students").innerText = masterStudents.length;
+
+        const statusInd = document.getElementById("system-status-indicator");
+        if (isSystemHalted) {
+            statusInd.innerText = "HALTED / LOCKED";
+            statusInd.style.color = "var(--danger-color)";
+        } else {
+            statusInd.innerText = "Fully Operational";
+            statusInd.style.color = "var(--success-color)";
+        }
+
+        const stdBody = document.getElementById("admin-students-body");
+        stdBody.innerHTML = "";
+        masterStudents.forEach(s => {
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${s.id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.gradeSec}</td>
+                <td>${s.stream}</td>
+                <td><button class="btn btn-danger" style="padding: 3px 8px; font-size: 11px;" onclick="deleteStudentRecord('${s.id}')">Delete</button></td>
+            `;
+            stdBody.appendChild(tr);
+        });
+
+        const markBody = document.getElementById("admin-marksheet-body");
+        markBody.innerHTML = "";
+        masterStudents.forEach(s => {
+            let m = s.marks || {};
+            let scores = [m.English, m.Maths, m.Physics, m.Chemistry, m.Biology, m.AGRI, m.IT, m.Geography, m.History, m.Economics].filter(x => x !== null && x !== undefined);
+            let avgDisplay = null;
+            let remarkDisplay = null;
+
+            if (scores.length > 0) {
+                let sum = scores.reduce((a, b) => a + b, 0);
+                let avg = Math.round(sum / scores.length);
+                avgDisplay = avg + "%";
+            }
+
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${s.id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.stream}</td>
+                <td>${m.English !== null && m.English !== undefined ? m.English : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.Maths !== null && m.Maths !== undefined ? m.Maths : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.Physics !== null && m.Physics !== undefined ? m.Physics : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.Chemistry !== null && m.Chemistry !== undefined ? m.Chemistry : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.Biology !== null && m.Biology !== undefined ? m.Biology : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.AGRI !== null && m.AGRI !== undefined ? m.AGRI : '<span class="empty-cell">null</span>'}</td>
+                <td>${m.IT !== null && m.IT !== undefined ? m.IT : '<span class="empty-cell">null</span>'}</td>
+                <td><strong>${avgDisplay !== null ? avgDisplay : '<span class="empty-cell">null</span>'}</strong></td>
+                <td>${remarkDisplay !== null ? remarkDisplay : '<span class="empty-cell">null</span>'}</td>
+                <td><button class="btn btn-outline" onclick="editStudentMarks('${s.id}')">Edit Marks</button></td>
+            `;
+            markBody.appendChild(tr);
+        });
+
+        const resBody = document.getElementById("admin-results-body");
+        if (globalSubmissions.length === 0) {
+            resBody.innerHTML = `<tr><td colspan="8" class="text-center" style="color: #718096; padding: 20px;">No assessment submissions recorded yet during this session.</td></tr>`;
+            return;
+        }
+
+        let resHtml = "";
+        globalSubmissions.forEach(sub => {
+            let statusColor = sub.status === "PASS" ? "color: var(--success-color); font-weight: bold;" : "color: var(--danger-color); font-weight: bold;";
+            resHtml += `
+                <tr>
+                    <td>${sub.name}</td>
+                    <td>${sub.roll}</td>
+                    <td>${sub.gradeSec}</td>
+                    <td>${sub.stream}</td>
+                    <td>${sub.school}</td>
+                    <td>${sub.subject}</td>
+                    <td>${sub.scoreStr}</td>
+                    <td style="${statusColor}">${sub.status}</td>
+                </tr>
+            `;
+        });
+        resBody.innerHTML = resHtml;
+
+        renderExamScheduleTable();
+    }
+</script>
+
+</body>
+</html>
